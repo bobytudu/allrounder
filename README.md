@@ -1,50 +1,173 @@
-# Welcome to your Expo app 👋
+# AllRounder - Business Directory App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A comprehensive React Native business registration and directory application built with Expo Router.
 
-## Get started
+## Features
 
-1. Install dependencies
+### 🏢 Business Registration
+- Complete business profile creation
+- Category and subcategory selection
+- Contact information management
+- Address details with city, state, and PIN code
+- Business description
 
-   ```bash
-   npm install
-   ```
+### 🔍 Search & Discovery
+- Search businesses by name or category
+- Filter by business categories
+- View detailed business information
+- Contact businesses directly
+- Rating system
 
-2. Start the app
+### 👤 Profile Management
+- View and edit business profile
+- Update contact information
+- Manage business details
+- Profile photo support
 
-   ```bash
-   npx expo start
-   ```
+### ⚙️ Settings
+- **Notifications**
+  - Push notifications
+  - Email notifications
+- **Privacy**
+  - Public profile visibility
+  - Phone number visibility
+  - Email visibility
+- **App Settings**
+  - Location services
+  - Dark mode support
+- **Data Management**
+  - Clear cache
+  - Account management
 
-In the output, you'll find options to open the app in a
+## Tech Stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- **Framework**: React Native with Expo
+- **Navigation**: Expo Router with Drawer Navigation
+- **UI**: React Native components with custom theming
+- **Icons**: Material Icons (Android/Web) with SF Symbols mapping
+- **TypeScript**: Full type safety
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Project Structure
 
-## Get a fresh project
+```
+app/
+├── (tabs)/
+│   ├── _layout.tsx      # Drawer navigation layout
+│   ├── index.tsx        # Home screen
+│   ├── explore.tsx      # Search businesses
+│   ├── register.tsx     # Register business
+│   ├── profile.tsx      # User profile
+│   └── settings.tsx     # App settings
+└── _layout.tsx          # Root layout
 
-When you're ready, run:
+components/
+├── ui/
+│   └── icon-symbol.tsx  # Icon component
+├── themed-text.tsx      # Themed text component
+└── themed-view.tsx      # Themed view component
 
-```bash
-npm run reset-project
+constants/
+└── theme.ts             # Theme configuration
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Navigation
 
-## Learn more
+The app uses a **Drawer Navigation** (sidebar) with the following routes:
 
-To learn more about developing your project with Expo, look at the following resources:
+1. **Home** - Dashboard with quick actions and popular categories
+2. **Search Businesses** - Browse and search business directory
+3. **Register Business** - Create new business profile
+4. **My Profile** - View and edit your business profile
+5. **Settings** - App configuration and preferences
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Getting Started
 
-## Join the community
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+- Expo CLI
 
-Join our community of developers creating universal apps.
+### Installation
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+1. Install dependencies:
+```bash
+npm install
+```
+
+2. Start the development server:
+```bash
+npm start
+```
+
+3. Run on specific platform:
+```bash
+npm run android  # Android
+npm run ios      # iOS
+npm run web      # Web
+```
+
+## Business Categories
+
+The app supports multiple business categories:
+
+- **Home Services**: Plumber, Electrician, Carpenter, Painter
+- **Automotive**: Mechanic, Car Wash, Tyre Shop
+- **Professional Services**: Advocate, Accountant, Consultant
+- **Healthcare**: Doctor, Dentist, Physiotherapist
+
+## Features in Detail
+
+### Business Registration Form
+- Business name (required)
+- Category selection (required)
+- Subcategory selection (required)
+- Owner name
+- Phone number (required)
+- Email address
+- Complete address with city, state, and PIN code
+- Business description
+
+### Search Functionality
+- Real-time search
+- Category filtering
+- Business cards with:
+  - Business name
+  - Category and subcategory
+  - Rating
+  - Phone number
+  - Address
+  - Contact button
+
+### Profile Management
+- Editable profile fields
+- Avatar with photo upload capability
+- View/Edit mode toggle
+- Save changes functionality
+
+### Settings Options
+- Toggle notifications
+- Privacy controls
+- Theme preferences
+- Data management
+- Account actions (logout, delete account)
+
+## Color Scheme
+
+The app supports both light and dark themes with automatic switching based on system preferences.
+
+## Future Enhancements
+
+- [ ] Backend integration with database
+- [ ] User authentication
+- [ ] Real-time messaging
+- [ ] Reviews and ratings
+- [ ] Photo gallery for businesses
+- [ ] Map integration
+- [ ] Advanced search filters
+- [ ] Business analytics
+- [ ] Push notifications
+- [ ] Social media integration
+
+## License
+
+Private - All rights reserved

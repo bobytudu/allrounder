@@ -1,12 +1,12 @@
 // Fallback for using MaterialIcons on Android and web.
 
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { SymbolWeight, SymbolViewProps } from 'expo-symbols';
+import { SymbolViewProps, SymbolWeight } from 'expo-symbols';
 import { ComponentProps } from 'react';
 import { OpaqueColorValue, type StyleProp, type TextStyle } from 'react-native';
 
 type IconMapping = Record<SymbolViewProps['name'], ComponentProps<typeof MaterialIcons>['name']>;
-type IconSymbolName = keyof typeof MAPPING;
+export type IconSymbolName = keyof typeof MAPPING;
 
 /**
  * Add your SF Symbols to Material Icons mappings here.
@@ -18,6 +18,30 @@ const MAPPING = {
   'paperplane.fill': 'send',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
+  'magnifyingglass': 'search',
+  'plus.circle.fill': 'add-circle',
+  'person.fill': 'person',
+  'gearshape.fill': 'settings',
+  'wrench.fill': 'build',
+  'car.fill': 'directions-car',
+  'briefcase.fill': 'work',
+  'bolt.fill': 'flash-on',
+  'hammer.fill': 'construction',
+  'cross.case.fill': 'local-hospital',
+  'phone.fill': 'phone',
+  'location.fill': 'location-on',
+  'star.fill': 'star',
+  'envelope.fill': 'email',
+  'bell.fill': 'notifications',
+  'eye.fill': 'visibility',
+  'moon.fill': 'nightlight',
+  'trash.fill': 'delete',
+  'arrow.right.square.fill': 'exit-to-app',
+  'camera.fill': 'camera-alt',
+  'tag.fill': 'label',
+  'text.alignleft': 'notes',
+  'xmark': 'close',
+  'pencil': 'edit',
 } as IconMapping;
 
 /**

@@ -1,35 +1,66 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Drawer } from 'expo-router/drawer';
+import React from 'react';
 
-export default function TabLayout() {
+export default function DrawerLayout() {
   const colorScheme = useColorScheme();
 
   return (
-    <Tabs
+    <Drawer
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
+        drawerActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        headerShown: true,
       }}>
-      <Tabs.Screen
+      <Drawer.Screen
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          drawerLabel: 'Home',
+          drawerIcon: ({ color, size }: { color: string; size: number }) => <IconSymbol size={size} name="house.fill" color={color} />,
         }}
       />
-      <Tabs.Screen
+      <Drawer.Screen
         name="explore"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Search Businesses',
+          drawerLabel: 'Search Businesses',
+          drawerIcon: ({ color, size }: { color: string; size: number }) => <IconSymbol size={size} name="magnifyingglass" color={color} />,
         }}
       />
-    </Tabs>
+      <Drawer.Screen
+        name="categories"
+        options={{
+          title: 'Categories',
+          drawerLabel: 'Categories',
+          drawerIcon: ({ color, size }: { color: string; size: number }) => <IconSymbol size={size} name="tag.fill" color={color} />,
+        }}
+      />
+      <Drawer.Screen
+        name="register"
+        options={{
+          title: 'Register Business',
+          drawerLabel: 'Register Business',
+          drawerIcon: ({ color, size }: { color: string; size: number }) => <IconSymbol size={size} name="plus.circle.fill" color={color} />,
+        }}
+      />
+      <Drawer.Screen
+        name="profile"
+        options={{
+          title: 'My Profile',
+          drawerLabel: 'My Profile',
+          drawerIcon: ({ color, size }: { color: string; size: number }) => <IconSymbol size={size} name="person.fill" color={color} />,
+        }}
+      />
+      <Drawer.Screen
+        name="settings"
+        options={{
+          title: 'Settings',
+          drawerLabel: 'Settings',
+          drawerIcon: ({ color, size }: { color: string; size: number }) => <IconSymbol size={size} name="gearshape.fill" color={color} />,
+        }}
+      />
+    </Drawer>
   );
 }
